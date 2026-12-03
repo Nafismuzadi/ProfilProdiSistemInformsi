@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Archivo Black', ui-sans-serif, system-ui, sans-serif;
+
+    /* Netral — nilainya dibalik oleh .dark di bawah */
+    --color-ink: #1D2939;
+    --color-white: #FFFFFF;
+    --color-pale: #E0F7FA;
+    --color-pale2: #A7E8EB;
+    --color-line: #E2E8F0;
+
+    /* Aksen — tetap di kedua mode */
+    --color-teal: #00BFA5;
+    --color-amber: #FFB300;
+    --color-cyanbright: #00E5FF;
+
+    /* Teks di atas blok aksen — selalu gelap, tidak ikut flip */
+    --color-onaccent: #0B0E13;
+
+    /* Warna shadow, dipisah dari --color-ink agar tidak jadi putih di dark */
+    --color-shadow: #1D2939;
+
+    /* Blok gelap permanen (footer, kartu kontak, header tabel) */
+    --color-contrast: #1D2939;
+    --color-oncontrast: #E8ECF2;
+    --color-muted: #C3CBD6;
+
+    /* Hard shadow neo-brutalism via token, bukan nilai hardcoded */
+    --shadow-hard-2: 2px 2px 0 var(--color-shadow);
+    --shadow-hard-3: 3px 3px 0 var(--color-shadow);
+    --shadow-hard-4: 4px 4px 0 var(--color-shadow);
+    --shadow-hard-5: 5px 5px 0 var(--color-shadow);
+    --shadow-hard-6: 6px 6px 0 var(--color-shadow);
+    --shadow-hard-8: 8px 8px 0 var(--color-shadow);
+    --shadow-hard-9: 9px 9px 0 var(--color-shadow);
+}
+
+.dark {
+    color-scheme: dark;
+
+    /* Permukaan — jarak luminansi dijaga agar hierarki tetap terlihat */
+    --color-ink: #DCE3EC;
+    --color-white: #1A222C;
+    --color-pale: #0B0F14;
+    --color-pale2: #2A3543;
+    --color-line: #3A4552;
+
+    /* Aksen dinaikkan agar terbaca sebagai teks di permukaan gelap */
+    --color-teal: #2DD4BF;
+    --color-amber: #FBBF24;
+    --color-cyanbright: #67E8F9;
+
+    --color-shadow: #000000;
+
+    --color-contrast: #05080B;
+    --color-oncontrast: #E8ECF2;
+    --color-muted: #9AA7B8;
+}
+
+@utility hard-shadow {
+    box-shadow: var(--shadow-hard-6);
+}
+
+@utility hard-shadow-sm {
+    box-shadow: var(--shadow-hard-4);
+}
+
+/* Kartu berbayang: terangkat saat hover, tertekan saat klik. */
+@utility card-lift {
+    transition:
+        transform 120ms ease,
+        box-shadow 120ms ease;
+
+    &:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: var(--shadow-hard-8);
+    }
+
+    &:active {
+        transform: translate(2px, 2px);
+        box-shadow: var(--shadow-hard-2);
+    }
+}
+
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: var(--color-white);
+    transition:
+        opacity 400ms ease,
+        visibility 400ms ease;
+}
+
+.splash.is-done,
+.splash-seen .splash {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.splash-canvas {
+    width: min(360px, 70vw);
+    height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .splash {
+        transition: none;
+    }
+
+    .card-lift {
+        transition: none;
+    }
+
+    .card-lift:hover,
+    .card-lift:active {
+        transform: none;
+    }
+}
+
+/* Overlay saat internet terputus. */
+.offline {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(0 0 0 / 0.35);
+    backdrop-filter: blur(6px);
+    transition:
+        opacity 300ms ease,
+        visibility 300ms ease;
+}
+
+.offline[hidden] {
+    display: none;
+}
+
+.offline.is-hiding {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.offline-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: min(36rem, 92vw);
+    padding: 2rem;
+    text-align: center;
+    background: var(--color-white);
+    border: 3px solid var(--color-ink);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-hard-6);
+}
+
+.offline-canvas {
+    display: block;
+    width: min(500px, 82vw);
+    height: min(500px, 82vw);
+}
+
+.offline-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.offline-text {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offline {
+        transition: none;
+        backdrop-filter: none;
+    }
+}
+
+@utility blueprint {
+    background-image:
+        linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+@utility grid-tile {
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 12px 12px;
+}
+
+@utility photo-pattern {
+    background-image: repeating-linear-gradient(
+        45deg,
+        var(--color-pale2),
+        var(--color-pale2) 12px,
+        var(--color-pale) 12px,
+        var(--color-pale) 24px
+    );
+}
+
+@layer base {
+    :root {
+        --blueprint-line: rgb(29 41 57 / 0.07);
+        --grid-line: rgb(29 41 57 / 0.18);
+    }
+
+    .dark {
+        --blueprint-line: rgb(232 236 242 / 0.10);
+        --grid-line: rgb(232 236 242 / 0.16);
+    }
+
+    [data-scroll-toggle].is-hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(150%);
+    }
+
+    ::selection {
+        background: var(--color-amber);
+        color: #1D2939;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-amber);
+        outline-offset: 2px;
+    }
+}

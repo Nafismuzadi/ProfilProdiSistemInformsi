@@ -1,0 +1,451 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/*
+ |--------------------------------------------------------------------------
+ | Token neo-brutalism
+ |--------------------------------------------------------------------------
+ | Nilai netral dibedakan per mode supaya teks selalu terbaca, sementara
+ | aksen teal/amber tetap sama di light dan dark.
+ */
+:root {
+    --font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+    --radius-3xl: 0px;
+
+    --nb-page: #f4f6f8;
+    --nb-surface: #ffffff;
+    --nb-surface-2: #eef1f5;
+    --nb-border: #1d2939;
+    --nb-text: #101828;
+    --nb-muted: #5b6778;
+    --nb-shadow: rgb(29 41 57 / 0.16);
+
+    --nb-teal: #00bfa5;
+    --nb-teal-ink: #06231f;
+    --nb-amber: #ffb300;
+    --nb-amber-ink: #2b1d00;
+
+    --nb-contrast: #1d2939;
+}
+
+.dark {
+    --nb-page: #0b0f14;
+    --nb-surface: #141a21;
+    --nb-surface-2: #1b232c;
+    --nb-border: #3b4857;
+    --nb-text: #e8eef5;
+    --nb-muted: #97a5b5;
+    --nb-shadow: rgb(0 0 0 / 0.5);
+
+    --nb-teal: #00cfb2;
+    --nb-teal-ink: #052a24;
+    --nb-amber: #ffc233;
+    --nb-amber-ink: #2b1d00;
+
+    --nb-contrast: #05080b;
+}
+
+/* ---------- Dasar halaman ---------- */
+body.fi-body {
+    background-color: var(--nb-page) !important;
+    color: var(--nb-text);
+}
+
+.fi-main {
+    background-color: var(--nb-page) !important;
+}
+
+/* ---------- Tipografi ---------- */
+.fi-header-heading,
+.fi-section-header-heading,
+.fi-modal-heading,
+.fi-ta-header-heading,
+.fi-sidebar-header {
+    font-family: 'Archivo Black', ui-sans-serif, system-ui, sans-serif !important;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--nb-text) !important;
+}
+
+.fi-header-subheading,
+.fi-section-header-description {
+    color: var(--nb-muted) !important;
+}
+
+/* ---------- Sidebar ---------- */
+.fi-sidebar {
+    background: var(--nb-surface) !important;
+    border-right: 2px solid var(--nb-border) !important;
+}
+
+.dark .fi-sidebar {
+    background: #0e1318 !important;
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 0 !important;
+    color: var(--nb-muted);
+}
+
+.fi-sidebar-item-btn:hover {
+    background: var(--nb-surface-2) !important;
+    color: var(--nb-text) !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: var(--nb-teal) !important;
+    color: var(--nb-teal-ink) !important;
+    border: 2px solid var(--nb-border);
+    box-shadow: 3px 3px 0 var(--nb-amber);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-icon {
+    color: var(--nb-teal-ink) !important;
+}
+
+.fi-sidebar-group-label {
+    color: var(--nb-muted) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- Topbar ---------- */
+.fi-topbar {
+    background: var(--nb-surface) !important;
+    border-bottom: 2px solid var(--nb-border) !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Kartu / section ---------- */
+.fi-section,
+.fi-ta,
+.fi-wi-stats-overview-stat,
+.fi-wi-table,
+.fi-wi-chart,
+.fi-account-widget {
+    background: var(--nb-surface) !important;
+    border: 2px solid var(--nb-border) !important;
+    border-radius: 0 !important;
+    box-shadow: 4px 4px 0 var(--nb-shadow) !important;
+}
+
+.fi-section-header,
+.fi-ta-header {
+    border-bottom: 2px solid var(--nb-border) !important;
+}
+
+.fi-section-content {
+    color: var(--nb-text);
+}
+
+/* ---------- Tombol ---------- */
+.fi-btn {
+    border-radius: 0 !important;
+    border: 2px solid var(--nb-border) !important;
+    box-shadow: 3px 3px 0 var(--nb-shadow) !important;
+    font-weight: 700 !important;
+    transition: transform 80ms ease, box-shadow 80ms ease !important;
+}
+
+.fi-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--nb-shadow) !important;
+}
+
+.fi-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: none !important;
+}
+
+.fi-btn.fi-color-primary {
+    background: var(--nb-teal) !important;
+    color: var(--nb-teal-ink) !important;
+}
+
+.fi-btn.fi-color-warning {
+    background: var(--nb-amber) !important;
+    color: var(--nb-amber-ink) !important;
+}
+
+/* ---------- Input ---------- */
+.fi-input-wrp,
+.fi-select-input,
+.fi-fo-field-wrp .fi-input,
+.fi-fo-field-wrp input,
+.fi-fo-field-wrp textarea,
+.fi-fo-field-wrp select {
+    border-radius: 0 !important;
+}
+
+.fi-input-wrp {
+    background: var(--nb-surface) !important;
+    border: 2px solid var(--nb-border) !important;
+    box-shadow: 2px 2px 0 var(--nb-shadow) !important;
+}
+
+.fi-fo-field-wrp input,
+.fi-fo-field-wrp textarea,
+.fi-fo-field-wrp select {
+    color: var(--nb-text) !important;
+}
+
+.fi-fo-field-wrp label,
+.fi-fo-field-wrp .fi-fo-field-wrp-label {
+    color: var(--nb-text) !important;
+}
+
+/* ---------- Badge / avatar ---------- */
+.fi-badge {
+    border: 2px solid var(--nb-border) !important;
+    border-radius: 0 !important;
+    font-weight: 700 !important;
+}
+
+.fi-avatar {
+    border: 2px solid var(--nb-border) !important;
+    border-radius: 50% !important;
+}
+
+/* ---------- Dropdown / modal ---------- */
+.fi-dropdown-panel,
+.fi-modal-window {
+    background: var(--nb-surface) !important;
+    border: 2px solid var(--nb-border) !important;
+    border-radius: 0 !important;
+    box-shadow: 6px 6px 0 var(--nb-shadow) !important;
+}
+
+.fi-dropdown-list-item {
+    color: var(--nb-text);
+}
+
+.fi-dropdown-list-item:hover {
+    background: var(--nb-surface-2) !important;
+}
+
+/* ---------- Tabel ---------- */
+.fi-ta-header-cell {
+    background: var(--nb-surface-2) !important;
+    color: var(--nb-text) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--nb-border) !important;
+}
+
+/* Kolom aksi tanpa label tetap ikut warna header agar baris header penuh. */
+.fi-ta-actions-header-cell,
+.fi-ta-empty-header-cell {
+    background: var(--nb-surface-2) !important;
+    border-bottom: 2px solid var(--nb-border) !important;
+}
+
+.fi-ta-row:hover {
+    background: color-mix(in oklab, var(--nb-teal) 12%, transparent) !important;
+}
+
+.fi-ta-cell {
+    color: var(--nb-text) !important;
+    border-bottom: 1px solid color-mix(in oklab, var(--nb-border) 28%, transparent) !important;
+}
+
+.fi-ta-empty-state {
+    color: var(--nb-muted) !important;
+}
+
+/* ---------- Statistik ---------- */
+.fi-wi-stats-overview-stat-content {
+    padding: 4px;
+}
+
+.fi-wi-stats-overview-stat-label {
+    color: var(--nb-muted) !important;
+    font-weight: 600;
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-family: 'Archivo Black', ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: -0.02em;
+    color: var(--nb-text) !important;
+}
+
+.fi-wi-stats-overview-stat-description {
+    color: var(--nb-muted) !important;
+}
+
+/* ---------- Halaman login ---------- */
+.fi-simple-layout {
+    background-color: var(--nb-page) !important;
+    overflow-x: clip;
+    padding-inline: 1rem;
+}
+
+.fi-simple-layout .fi-simple-main-ctn {
+    padding-block: 1.5rem;
+}
+
+.fi-simple-layout .fi-simple-main {
+    background: var(--nb-surface) !important;
+    border: 2px solid var(--nb-border) !important;
+    border-radius: 0 !important;
+    box-shadow: 4px 4px 0 var(--nb-shadow) !important;
+    margin-block: 0 !important;
+    padding: 1.5rem 1.25rem !important;
+    max-width: 26rem;
+}
+
+/* Layar pendek: jangan potong bagian atas kartu. */
+@media (max-width: 639px) {
+    .fi-simple-layout .fi-simple-main-ctn {
+        align-items: flex-start;
+    }
+}
+
+@media (min-width: 640px) {
+    .fi-simple-layout .fi-simple-main {
+        box-shadow: 8px 8px 0 var(--nb-shadow) !important;
+        padding: 3rem !important;
+    }
+}
+
+/* ---------- Thumbnail foto ---------- */
+.lecturer-thumb {
+    background: var(--nb-surface-2);
+    object-fit: contain;
+}
+
+/* ---------- Utility teks ---------- */
+.fi-header-heading {
+    letter-spacing: 0.01em;
+}
+
+.fi-breadcrumbs {
+    color: var(--nb-muted);
+}
+
+.fi-breadcrumbs a:hover {
+    color: var(--nb-teal);
+}
+
+/* ---------- Tombol "Lihat Situs" (render hook BODY_END) ---------- */
+.nb-site-link {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--nb-teal);
+    background: var(--nb-contrast);
+    padding: 0.625rem 0.75rem;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--nb-teal);
+    box-shadow: 4px 4px 0 var(--nb-amber);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.nb-site-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--nb-amber);
+}
+
+.nb-site-link:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+@media (min-width: 640px) {
+    .nb-site-link {
+        right: 1.25rem;
+        bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Layar sangat sempit: ikon saja, label disembunyikan secara visual. */
+@media (max-width: 400px) {
+    .nb-site-link-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-site-link {
+        transition: none;
+    }
+
+    .nb-site-link:hover,
+    .nb-site-link:active {
+        transform: none;
+    }
+}
+
+/* ---------- Penyesuaian layar kecil ---------- */
+@media (max-width: 639px) {
+    /* Shadow 4px pada kartu bisa memicu scroll horizontal di ponsel. */
+    .fi-section,
+    .fi-ta,
+    .fi-wi-stats-overview-stat,
+    .fi-wi-table,
+    .fi-wi-chart,
+    .fi-account-widget {
+        box-shadow: 3px 3px 0 var(--nb-shadow) !important;
+    }
+
+    .fi-header-heading {
+        font-size: 1.375rem;
+        line-height: 1.15;
+    }
+
+    .fi-wi-stats-overview-stat {
+        padding: 1rem !important;
+    }
+
+    .fi-wi-stats-overview-stat-value {
+        font-size: 1.75rem;
+    }
+
+    /* Judul chart uppercase panjang: kecilkan agar tidak memotong. */
+    .fi-wi-chart .fi-section-header-heading {
+        font-size: 0.8125rem;
+        line-height: 1.25;
+    }
+
+    .fi-wi-chart .fi-section-header-description {
+        font-size: 0.6875rem;
+    }
+}
+
+/* Label & deskripsi statistik boleh membungkus, jangan memaksa lebar. */
+.fi-wi-stats-overview-stat-label,
+.fi-wi-stats-overview-stat-description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fi-wi-stats-overview-stat-description {
+    flex-wrap: wrap;
+}
+

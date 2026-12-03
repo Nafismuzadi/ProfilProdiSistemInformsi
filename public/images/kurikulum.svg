@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 605" width="880" height="605" role="img" aria-label="Ilustrasi kurikulum 8 semester Program Studi Sistem Informasi">
+  <defs>
+    <pattern id="tile" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#1D2939" stroke-opacity=".18" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots2" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.6" fill="#1D2939" fill-opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="605" fill="#E0F7FA"/>
+  <rect width="880" height="605" fill="url(#tile)"/>
+
+  <!-- header -->
+  <text x="52" y="86" font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="12" letter-spacing="2.6" fill="#1D2939" fill-opacity=".6">KURIKULUM</text>
+  <text x="52" y="132" font-family="'Archivo Black',Impact,sans-serif" font-size="40" fill="#1D2939">8 SEMESTER</text>
+
+  <!-- badge MK -->
+  <rect x="716" y="56" width="112" height="80" fill="#1D2939"/>
+  <rect x="708" y="48" width="112" height="80" fill="#FFB300" stroke="#1D2939" stroke-width="3"/>
+  <text x="764" y="92" font-family="'Archivo Black',Impact,sans-serif" font-size="30" fill="#0B0E13" text-anchor="middle">10</text>
+  <text x="764" y="112" font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="#0B0E13" text-anchor="middle">MK</text>
+
+  <!-- 8 kolom semester -->
+  <g stroke="#1D2939" stroke-width="3">
+    <!-- S1 -->
+    <rect x="52" y="176" width="86" height="300" fill="#FFFFFF"/>
+    <rect x="52" y="176" width="86" height="30" fill="#1D2939"/>
+    <!-- S2 -->
+    <rect x="150" y="176" width="86" height="300" fill="#FFFFFF"/>
+    <rect x="150" y="176" width="86" height="30" fill="#1D2939"/>
+    <!-- S3 -->
+    <rect x="248" y="176" width="86" height="300" fill="#FFFFFF"/>
+    <rect x="248" y="176" width="86" height="30" fill="#1D2939"/>
+    <!-- S4 -->
+    <rect x="346" y="176" width="86" height="300" fill="#FFFFFF"/>
+    <rect x="346" y="176" width="86" height="30" fill="#1D2939"/>
+    <!-- S5 kosong -->
+    <rect x="444" y="176" width="86" height="300" fill="#E0F7FA" stroke-dasharray="9 7"/>
+    <!-- S6 kosong -->
+    <rect x="542" y="176" width="86" height="300" fill="#E0F7FA" stroke-dasharray="9 7"/>
+    <!-- S7 kosong -->
+    <rect x="640" y="176" width="86" height="300" fill="#E0F7FA" stroke-dasharray="9 7"/>
+    <!-- S8 kosong -->
+    <rect x="738" y="176" width="86" height="300" fill="#E0F7FA" stroke-dasharray="9 7"/>
+  </g>
+
+  <!-- label semester -->
+  <g font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="1.4" text-anchor="middle">
+    <text x="95" y="197" fill="#FFFFFF">S1</text>
+    <text x="193" y="197" fill="#FFFFFF">S2</text>
+    <text x="291" y="197" fill="#FFFFFF">S3</text>
+    <text x="389" y="197" fill="#FFFFFF">S4</text>
+    <text x="487" y="197" fill="#1D2939" fill-opacity=".4">S5</text>
+    <text x="585" y="197" fill="#1D2939" fill-opacity=".4">S6</text>
+    <text x="683" y="197" fill="#1D2939" fill-opacity=".4">S7</text>
+    <text x="781" y="197" fill="#1D2939" fill-opacity=".4">S8</text>
+  </g>
+
+  <!-- chip kode MK -->
+  <g font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="11" letter-spacing=".6">
+    <rect x="62" y="222" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="72" y="239" fill="#1D2939">SI101</text>
+
+    <rect x="160" y="222" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="170" y="239" fill="#1D2939">IF201</text>
+    <rect x="160" y="256" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="170" y="273" fill="#1D2939">SI201</text>
+
+    <rect x="258" y="222" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="268" y="239" fill="#1D2939">IF301</text>
+    <rect x="258" y="256" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="268" y="273" fill="#1D2939">IF302</text>
+    <rect x="258" y="290" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="268" y="307" fill="#1D2939">SI301</text>
+
+    <rect x="356" y="222" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="366" y="239" fill="#1D2939">SI302</text>
+    <rect x="356" y="256" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="366" y="273" fill="#1D2939">IF401</text>
+    <rect x="356" y="290" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="366" y="307" fill="#1D2939">IF402</text>
+    <rect x="356" y="324" width="66" height="26" fill="#E0F7FA" stroke="#1D2939" stroke-width="2"/>
+    <text x="366" y="341" fill="#1D2939">SI401</text>
+  </g>
+
+  <!-- tanda kosong -->
+  <g fill="#1D2939" fill-opacity=".2">
+    <circle cx="487" cy="326" r="6"/>
+    <circle cx="585" cy="326" r="6"/>
+    <circle cx="683" cy="326" r="6"/>
+    <circle cx="781" cy="326" r="6"/>
+  </g>
+
+  <!-- footer chip -->
+  <rect x="52" y="500" width="776" height="56" fill="#FFFFFF" stroke="#1D2939" stroke-width="3"/>
+  <g font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1">
+    <rect x="66" y="513" width="196" height="30" fill="#00BFA5" stroke="#1D2939" stroke-width="3"/>
+    <text x="80" y="533" fill="#0B0E13">PENGANTAR SISTEM INFORMASI</text>
+    <rect x="276" y="513" width="128" height="30" fill="#00BFA5" stroke="#1D2939" stroke-width="3"/>
+    <text x="290" y="533" fill="#0B0E13">BASIS DATA</text>
+  </g>
+  <rect x="676" y="513" width="138" height="30" fill="#A7E8EB" stroke="#1D2939" stroke-width="3"/>
+  <text x="690" y="533" font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1" fill="#1D2939">30 SKS</text>
+
+  <!-- dekorasi -->
+  <g transform="translate(52 24)">
+    <rect x="18" y="0" width="12" height="48" fill="#00E5FF" stroke="#1D2939" stroke-width="3"/>
+    <rect x="0" y="18" width="48" height="12" fill="#00E5FF" stroke="#1D2939" stroke-width="3"/>
+  </g>
+  <path d="M600 30 620 62 640 30 660 62 680 30 700 62" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="square"/>
+  <rect x="760" y="440" width="92" height="48" fill="url(#dots2)"/>
+</svg>

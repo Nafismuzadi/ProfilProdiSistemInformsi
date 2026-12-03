@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+.env
+.env.*
+/public/hot
+/public/storage
+/storage/logs
+/storage/framework
+/storage/pail
+/.git
+/tests
+/phpunit.xml
+/.phpunit.result.cache
+/mockup-karya.html
