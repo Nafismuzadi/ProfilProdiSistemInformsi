@@ -2,9 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "regions": ["sin1"],
-  "installCommand": "composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader && npm ci",
-  "buildCommand": "composer run vercel",
+  "installCommand": "npm ci",
+  "buildCommand": "echo 'Build is handled by the vercel-php composer script'",
   "outputDirectory": "public",
+  "env": {
+    "VERCEL_PHP_DOCROOT": "public"
+  },
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.4",
