@@ -53,7 +53,8 @@
         ],
         "vercel": [
             "@php artisan package:discover --ansi",
-            "@php artisan filament:assets"
+            "@php artisan filament:assets",
+            "npm run build"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
