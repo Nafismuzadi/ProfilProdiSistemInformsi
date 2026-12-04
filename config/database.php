@@ -102,6 +102,9 @@ return [
             // statements. 'pooled' => true membuat Laravel memakai emulated
             // prepares + memperbaiki binding boolean. Blok 'direct' dipakai
             // otomatis oleh migrate/DDL supaya tidak lewat pooler.
+            'options' => env('DB_POOLED', env('DB_PORT') === '6543')
+                ? [PDO::ATTR_EMULATE_PREPARES => true]
+                : [],
             'pooled' => env('DB_POOLED', false),
             'direct' => array_filter([
                 'host' => env('DB_DIRECT_HOST'),
