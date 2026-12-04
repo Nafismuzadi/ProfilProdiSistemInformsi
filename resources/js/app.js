@@ -109,7 +109,7 @@ if (pageLoading) {
 
     // Jeda minimum agar animasi sempat terlihat walau halaman cepat siap.
     const MIN_VISIBLE = 450;
-    const NAVIGATION_DELAY = 150;
+    const NAVIGATION_DELAY = 50;
     const SAFETY_TIMEOUT = 12000;
 
     let animation = null;
