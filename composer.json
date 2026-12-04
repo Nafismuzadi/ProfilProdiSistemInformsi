@@ -54,6 +54,8 @@
         "vercel": [
             "@php artisan package:discover --ansi",
             "@php artisan filament:assets",
+            "@php artisan migrate --force",
+            "@php artisan db:seed --force",
             "npm run build"
         ],
         "post-autoload-dump": [

@@ -11,17 +11,19 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@kampus.ac.id'],
-            [
-                'name' => 'Administrator',
-                // Jangan pernah pakai password default. Set ADMIN_PASSWORD di
-                // dashboard Vercel sebelum seeding; kalau kosong, akun dibuat
-                // dengan password acak yang tidak diketahui siapa pun.
-                'password' => Hash::make(env('ADMIN_PASSWORD') ?: Str::random(32)),
-                'role' => 'admin',
-                'is_active' => true,
-            ],
-        );
+        $user = User::firstOrNew(['email' => 'admin@kampus.ac.id']);
+        $user->name = 'Administrator';
+        $user->role = 'admin';
+        $user->is_active = true;
+
+        // Password hanya diset saat akun baru dibuat atau saat ADMIN_PASSWORD
+        // diisi. Seeder aman dijalankan ulang tanpa mereset password admin.
+        $password = env('ADMIN_PASSWORD');
+
+        if (! $user->exists || $password) {
+            $user->password = Hash::make($password ?: Str::random(32));
+        }
+
+        $user->save();
     }
 }

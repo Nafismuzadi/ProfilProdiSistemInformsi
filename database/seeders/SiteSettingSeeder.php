@@ -30,7 +30,9 @@ class SiteSettingSeeder extends Seeder
         ];
 
         foreach ($settings as $key => $value) {
-            SiteSetting::put($key, $value);
+            // firstOrCreate: nilai yang sudah diedit lewat admin tidak ditimpa
+            // saat seeder dijalankan ulang (mis. saat deploy).
+            SiteSetting::firstOrCreate(['key' => $key], ['value' => $value]);
         }
     }
 }
