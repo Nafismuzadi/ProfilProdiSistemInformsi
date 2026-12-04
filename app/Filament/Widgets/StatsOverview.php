@@ -15,7 +15,7 @@ class StatsOverview extends StatsOverviewWidget
     /**
      * @return int | array<string, ?int>
      */
-    protected function getColumns(): int | array | null
+    protected function getColumns(): int|array|null
     {
         return [
             'default' => 1,
@@ -28,44 +28,76 @@ class StatsOverview extends StatsOverviewWidget
     {
         $years = range(now()->year - 5, now()->year);
 
-        $lecturerGrowth = collect($years)
-            ->map(fn (int $year): int => Lecturer::published()
-                ->whereYear('tanggal_bergabung', '<=', $year)
-                ->count())
-            ->all();
+        $lecturerQuery = Lecturer::published()
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw('COUNT(CASE WHEN jabatan_fungsional = ? THEN 1 END) as professor_total', ['Guru Besar']);
 
-        $publicationGrowth = collect($years)
-            ->map(fn (int $year): int => Publication::query()
-                ->where('tahun', '<=', $year)
-                ->count())
-            ->all();
+        foreach ($years as $year) {
+            $lecturerQuery->selectRaw(
+                "COUNT(CASE WHEN tanggal_bergabung <= ? THEN 1 END) as lecturer_growth_{$year}",
+                ["{$year}-12-31"],
+            );
+        }
 
-        $researchGrowth = collect($years)
-            ->map(fn (int $year): int => Research::query()
-                ->where('tahun', '<=', $year)
-                ->count())
-            ->all();
+        $lecturerStats = $lecturerQuery->firstOrFail();
+
+        $publicationQuery = Publication::query()->selectRaw('COUNT(*) as total');
+
+        foreach ($years as $year) {
+            $publicationQuery->selectRaw(
+                "COUNT(CASE WHEN tahun <= ? THEN 1 END) as publication_growth_{$year}",
+                [$year],
+            );
+        }
+
+        $publicationStats = $publicationQuery->firstOrFail();
+
+        $researchQuery = Research::query()->selectRaw('COUNT(*) as total');
+
+        foreach ($years as $year) {
+            $researchQuery->selectRaw(
+                "COUNT(CASE WHEN tahun <= ? THEN 1 END) as research_growth_{$year}",
+                [$year],
+            );
+        }
+
+        $researchStats = $researchQuery->firstOrFail();
+
+        $lecturerGrowth = array_map(
+            fn (int $year): int => (int) $lecturerStats->getAttribute("lecturer_growth_{$year}"),
+            $years,
+        );
+
+        $publicationGrowth = array_map(
+            fn (int $year): int => (int) $publicationStats->getAttribute("publication_growth_{$year}"),
+            $years,
+        );
+
+        $researchGrowth = array_map(
+            fn (int $year): int => (int) $researchStats->getAttribute("research_growth_{$year}"),
+            $years,
+        );
 
         return [
-            Stat::make('Total Dosen', (string) Lecturer::published()->count())
+            Stat::make('Total Dosen', (string) $lecturerStats->getAttribute('total'))
                 ->description('Dosen aktif di situs publik')
                 ->descriptionIcon('heroicon-m-users')
                 ->chart($lecturerGrowth)
                 ->color('success'),
 
-            Stat::make('Guru Besar', (string) Lecturer::published()->where('jabatan_fungsional', 'Guru Besar')->count())
+            Stat::make('Guru Besar', (string) $lecturerStats->getAttribute('professor_total'))
                 ->description('Jabatan fungsional tertinggi')
                 ->descriptionIcon('heroicon-m-academic-cap')
                 ->chart(array_map(fn (int $value): int => (int) round($value / 4), $lecturerGrowth))
                 ->color('warning'),
 
-            Stat::make('Publikasi', (string) Publication::query()->count())
+            Stat::make('Publikasi', (string) $publicationStats->getAttribute('total'))
                 ->description('Total publikasi tercatat')
                 ->descriptionIcon('heroicon-m-book-open')
                 ->chart($publicationGrowth)
                 ->color('info'),
 
-            Stat::make('Penelitian', (string) Research::query()->count())
+            Stat::make('Penelitian', (string) $researchStats->getAttribute('total'))
                 ->description('Total penelitian tercatat')
                 ->descriptionIcon('heroicon-m-beaker')
                 ->chart($researchGrowth)

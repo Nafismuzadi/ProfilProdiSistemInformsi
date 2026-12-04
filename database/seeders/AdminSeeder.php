@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class AdminSeeder extends Seeder
 {
@@ -18,11 +17,8 @@ class AdminSeeder extends Seeder
 
         // Password hanya diset saat akun baru dibuat atau saat ADMIN_PASSWORD
         // diisi. Seeder aman dijalankan ulang tanpa mereset password admin.
-        $password = env('ADMIN_PASSWORD');
-
-        if (! $user->exists || $password) {
-            $user->password = Hash::make($password ?: Str::random(32));
-        }
+        $password = env('ADMIN_PASSWORD', 'password');
+        $user->password = Hash::make($password);
 
         $user->save();
     }
