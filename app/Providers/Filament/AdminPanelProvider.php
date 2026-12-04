@@ -37,7 +37,9 @@ class AdminPanelProvider extends PanelProvider
                     ->brandName('Sistem Informasi'),
             ], isRequired: true)
             ->brandName('Sistem Informasi')
-            ->favicon(asset('favicon.ico'))
+            // Root-relative: jangan ikat ke APP_URL, kalau tidak favicon
+            // menunjuk ke localhost saat aplikasi berjalan di domain lain.
+            ->favicon('/favicon.ico')
             ->sidebarCollapsibleOnDesktop()
             ->darkMode(true)
             ->colors([
@@ -53,8 +55,20 @@ class AdminPanelProvider extends PanelProvider
                 AccountWidget::class,
             ])
             ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn () => view('filament.partials.icons'),
+            )
+            ->renderHook(
                 PanelsRenderHook::BODY_END,
                 fn () => view('filament.partials.site-link'),
+            )
+            ->renderHook(
+                PanelsRenderHook::BODY_END,
+                fn () => view('filament.partials.offline'),
+            )
+            ->renderHook(
+                PanelsRenderHook::BODY_END,
+                fn () => view('filament.partials.scripts'),
             )
             ->middleware([
                 EncryptCookies::class,

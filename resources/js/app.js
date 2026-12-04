@@ -1,3 +1,5 @@
+import { initOfflineOverlay } from './offline';
+
 const root = document.documentElement;
 
 function setTheme(isDark) {
@@ -92,95 +94,7 @@ if (splash) {
 }
 
 // Overlay saat internet terputus.
-const offline = document.querySelector('[data-offline]');
-
-if (offline) {
-    const canvas = offline.querySelector('.offline-canvas');
-    const src = offline.dataset.src;
-    const wasm = offline.dataset.wasm;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let anim = null;
-    let mod = null; // modul dotlottie yang sudah diimpor
-    let data = null; // JSON animasi yang sudah diambil
-    let preloadPromise = null;
-
-    // Saat offline tidak ada fetch yang bisa diandalkan, jadi modul + WASM +
-    // data animasi diambil lebih dulu selagi masih online.
-    const preload = () => {
-        if (preloadPromise || !src || reduced) return preloadPromise;
-
-        preloadPromise = import('@lottiefiles/dotlottie-web')
-            .then(async (m) => {
-                // Pakai WASM lokal, jangan bergantung CDN.
-                if (wasm) m.DotLottie.setWasmUrl(wasm);
-                await m.DotLottie.preload();
-
-                const res = await fetch(src, { cache: 'force-cache' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-                data = await res.json();
-                mod = m;
-            })
-            .catch((err) => {
-                console.error('[offline] preload gagal:', err);
-                preloadPromise = null;
-            });
-
-        return preloadPromise;
-    };
-
-    const show = () => {
-        offline.hidden = false;
-        offline.classList.remove('is-hiding');
-
-        if (reduced || !canvas || anim) return;
-
-        canvas.hidden = false;
-
-        const start = () => {
-            if (anim || !mod || !data) return;
-
-            anim = new mod.DotLottie({
-                canvas,
-                data,
-                autoplay: true,
-                loop: true,
-                renderConfig: { autoResize: true },
-            });
-
-            anim.addEventListener('loadError', (e) => {
-                console.error('[offline] loadError:', e);
-                anim = null;
-                canvas.hidden = true;
-            });
-        };
-
-        if (mod && data) {
-            start();
-            return;
-        }
-
-        // Masih dalam proses preload: tunggu lalu mulai.
-        preload()?.then(start);
-    };
-
-    const hide = () => {
-        if (offline.hidden) return;
-
-        offline.classList.add('is-hiding');
-        window.setTimeout(() => {
-            offline.hidden = true;
-        }, 300);
-    };
-
-    window.addEventListener('offline', show);
-    window.addEventListener('online', hide);
-
-    // Kalau halaman dibuka saat sudah offline.
-    if (!navigator.onLine) show();
-    else preload(); // siapkan selagi masih online
-}
+initOfflineOverlay();
 
 // Tombol mengambang: sembunyi saat scroll ke atas, muncul saat scroll ke bawah.
 document.querySelectorAll('[data-scroll-toggle]').forEach((el) => {
