@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -27,7 +28,8 @@ class UsersTable
                     ->hiddenFrom('md'),
                 TextColumn::make('role')
                     ->badge()
-                    ->color('success'),
+                    ->formatStateUsing(fn (string $state): string => UserRole::tryFrom($state)?->getLabel() ?? $state)
+                    ->color(fn (string $state): string => $state === UserRole::SuperAdmin->value ? 'warning' : 'success'),
                 IconColumn::make('is_active')
                     ->label('Aktif')
                     ->boolean(),
@@ -49,7 +51,8 @@ class UsersTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->authorizeIndividualRecords(),
                 ]),
             ])
             ->defaultSort('name')

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Enums\UserRole;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -40,8 +41,8 @@ class UserForm
                         ->dehydrated(false),
                     Select::make('role')
                         ->label('Role')
-                        ->options(['admin' => 'Admin'])
-                        ->default('admin')
+                        ->options(UserRole::class)
+                        ->default(UserRole::Admin->value)
                         ->required(),
                     Toggle::make('is_active')
                         ->label('Akun Aktif')

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
 use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
@@ -38,8 +39,18 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
         ];
     }
 
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === UserRole::SuperAdmin->value;
+    }
+
+    public function isAdmin(): bool
+    {
+        return UserRole::tryFrom((string) $this->role) !== null;
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->role === 'admin' && $this->is_active;
+        return $this->isAdmin() && $this->is_active;
     }
 }

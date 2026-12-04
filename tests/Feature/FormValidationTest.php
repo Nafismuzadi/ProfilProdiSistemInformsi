@@ -161,7 +161,7 @@ class FormValidationTest extends TestCase
 
     public function test_password_must_be_at_least_eight_characters(): void
     {
-        $this->actingAs($this->admin());
+        $this->actingAs(User::factory()->superAdmin()->create());
 
         Livewire::test(CreateUser::class)
             ->fillForm([

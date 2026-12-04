@@ -76,7 +76,7 @@
     </div>
 
     @auth
-        @if (auth()->user()->role === 'admin' && auth()->user()->is_active)
+        @if (auth()->user()->isAdmin() && auth()->user()->is_active)
             <a href="/admin" data-scroll-toggle class="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 border-2 border-teal bg-contrast px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-teal shadow-[4px_4px_0_#FFB300] transition duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:bottom-5 sm:right-5 sm:px-4 sm:py-3">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>

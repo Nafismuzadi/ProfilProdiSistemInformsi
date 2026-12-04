@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -12,7 +13,7 @@ class AdminSeeder extends Seeder
     {
         $user = User::firstOrNew(['email' => 'admin@kampus.ac.id']);
         $user->name = 'Administrator';
-        $user->role = 'admin';
+        $user->role = env('ADMIN_ROLE', UserRole::SuperAdmin->value);
         $user->is_active = true;
 
         // Password hanya diset saat akun baru dibuat atau saat ADMIN_PASSWORD
