@@ -193,6 +193,118 @@
     }
 }
 
+/* Overlay saat berpindah halaman. */
+.page-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    background: var(--color-white);
+    transition:
+        opacity 300ms ease,
+        visibility 300ms ease;
+}
+
+/* Tampil dari paint pertama saat halaman baru datang dari navigasi. */
+html.page-loading-active .page-loading,
+.page-loading.is-visible {
+    display: grid;
+}
+
+.page-loading.is-hiding {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.page-loading-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(22rem, 88vw);
+    padding: 1.75rem 2rem;
+    text-align: center;
+    background: var(--color-white);
+    border: 3px solid var(--color-ink);
+    box-shadow: var(--shadow-hard-6);
+}
+
+.page-loading-canvas {
+    display: block;
+    width: min(180px, 46vw);
+    height: min(210px, 54vw);
+}
+
+/* Fallback instan sebelum WASM dotlottie selesai dimuat. */
+.page-loading-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: min(210px, 54vw);
+}
+
+.page-loading-dots span {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    animation: page-loading-bounce 900ms ease-in-out infinite;
+}
+
+.page-loading-dots span:nth-child(2) {
+    animation-delay: 150ms;
+}
+
+.page-loading-dots span:nth-child(3) {
+    animation-delay: 300ms;
+}
+
+.page-loading.is-ready .page-loading-dots {
+    display: none;
+}
+
+.page-loading:not(.is-ready) .page-loading-canvas {
+    display: none;
+}
+
+.page-loading-title {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.page-loading-text {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+@keyframes page-loading-bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+        background: var(--color-ink);
+    }
+
+    50% {
+        transform: translateY(-0.5rem);
+        background: var(--color-amber);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-loading {
+        transition: none;
+    }
+
+    .page-loading-dots span {
+        animation: none;
+    }
+}
+
 @utility blueprint {
     background-image:
         linear-gradient(var(--blueprint-line) 1px, transparent 1px),
