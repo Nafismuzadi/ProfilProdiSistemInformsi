@@ -4,7 +4,6 @@
   "regions": ["sin1"],
   "installCommand": "npm ci",
   "buildCommand": "echo 'Build is handled by the vercel-php composer script'",
-  "outputDirectory": "public",
   "env": {
     "VERCEL_PHP_DOCROOT": "public"
   },
