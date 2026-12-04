@@ -81,7 +81,6 @@ class ScholarModalTest extends TestCase
         $this->assertSame(1234, $state['scholar_citations']);
         $this->assertSame(12, $state['scholar_h_index']);
         $this->assertSame(18, $state['scholar_i10_index']);
-        $this->assertSame('ABC123', $state['scholar_author_id']);
         $this->assertCount(2, $state['pending_publications']);
     }
 

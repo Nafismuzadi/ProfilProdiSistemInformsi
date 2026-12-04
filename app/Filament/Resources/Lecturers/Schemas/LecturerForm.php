@@ -221,11 +221,6 @@ class LecturerForm
                             ->live(onBlur: true)
                             ->suffixAction(ScholarFetchAction::make()),
 
-                        TextInput::make('scholar_author_id')
-                            ->label('Scholar Author ID')
-                            ->disabled()
-                            ->dehydrated(),
-
                         TextInput::make('scopus_id')
                             ->label('Scopus ID')
                             ->maxLength(50),

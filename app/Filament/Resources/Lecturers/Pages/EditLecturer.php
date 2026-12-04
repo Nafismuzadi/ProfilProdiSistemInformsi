@@ -3,14 +3,14 @@
 namespace App\Filament\Resources\Lecturers\Pages;
 
 use App\Filament\Resources\Lecturers\LecturerResource;
+use App\Services\Scholar\ScholarException;
+use App\Services\Scholar\ScholarService;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
-use App\Services\Scholar\ScholarException;
-use App\Services\Scholar\ScholarService;
 
 class EditLecturer extends EditRecord
 {
@@ -71,10 +71,6 @@ class EditLecturer extends EditRecord
                             ->body($count.' publikasi baru ditambahkan.')
                             ->success()
                             ->send();
-
-                        $this->refreshFormData([
-                            'scholar_author_id',
-                        ]);
                     } catch (ScholarException $e) {
                         Notification::make()
                             ->title('Gagal refresh data Scholar')

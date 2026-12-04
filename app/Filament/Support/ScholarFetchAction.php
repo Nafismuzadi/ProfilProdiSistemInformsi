@@ -90,7 +90,6 @@ class ScholarFetchAction
                     $set('scholar_url', $profile->scholarUrl());
                 }
 
-                $set('scholar_author_id', $profile->authorId);
                 $set('scholar_citations', $profile->citations);
                 $set('scholar_h_index', $profile->hIndex);
                 $set('scholar_i10_index', $profile->i10Index);
