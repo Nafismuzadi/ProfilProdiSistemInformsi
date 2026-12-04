@@ -3,7 +3,7 @@
   "framework": null,
   "regions": ["sin1"],
   "installCommand": "npm ci",
-  "buildCommand": "composer install --no-dev --optimize-autoloader --no-interaction && npm run build && php artisan filament:assets",
+  "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
     "api/index.php": {
