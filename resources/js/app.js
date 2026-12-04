@@ -109,7 +109,6 @@ if (pageLoading) {
 
     // Jeda minimum agar animasi sempat terlihat walau halaman cepat siap.
     const MIN_VISIBLE = 450;
-    const NAVIGATION_DELAY = 10;
     const SAFETY_TIMEOUT = 12000;
 
     let animation = null;
@@ -208,15 +207,11 @@ if (pageLoading) {
         }
     });
 
-    // Navigasi berikutnya: tampilkan overlay setelah ambang singkat.
-    let pendingTimer = null;
-
+    // Navigasi berikutnya: set flag sinkron sebelum browser membuang halaman,
+    // supaya halaman baru menampilkan overlay dari paint pertama.
     const beginNavigation = () => {
-        window.clearTimeout(pendingTimer);
-        pendingTimer = window.setTimeout(() => {
-            setFlag();
-            show();
-        }, NAVIGATION_DELAY);
+        setFlag();
+        show();
     };
 
     document.addEventListener('click', (event) => {
@@ -239,11 +234,6 @@ if (pageLoading) {
     document.addEventListener('submit', (event) => {
         if (event.defaultPrevented) return;
         beginNavigation();
-    });
-
-    // Navigasi benar-benar terjadi: batalkan timer pending.
-    window.addEventListener('beforeunload', () => {
-        window.clearTimeout(pendingTimer);
     });
 }
 
